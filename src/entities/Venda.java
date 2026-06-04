@@ -4,23 +4,25 @@ import java.util.List;
 
 public class Venda {
 
-    private int codigo;
+    private String codigo;
     private Cliente cliente;
-    private List<ItemVenda> itens;
+    private List<Medicamento> itens;
     private double valorTotal;
 
-    public Venda(int codigo, Cliente cliente, List<ItemVenda> itens, double valorTotal) {
+    public Venda() {}
+
+    public Venda(String codigo, Cliente cliente, List<Medicamento> itens, double valorTotal) {
         this.codigo = codigo;
         this.cliente = cliente;
         this.itens = itens;
         this.valorTotal = valorTotal;
     }
 
-    public int getCodigo() {
+    public String getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(int codigo) {
+    public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 
@@ -32,11 +34,11 @@ public class Venda {
         this.cliente = cliente;
     }
 
-    public List<ItemVenda> getItens() {
+    public List<Medicamento> getItens() {
         return itens;
     }
 
-    public void setItens(List<ItemVenda> itens) {
+    public void setItens(List<Medicamento> itens) {
         this.itens = itens;
     }
 

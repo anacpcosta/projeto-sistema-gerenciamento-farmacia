@@ -14,26 +14,29 @@ public class FuncionarioService {
     }
 
     public void listarFuncionarios() {
+        System.out.println("========= LISTA DE FUNCIONÁRIOS =========");
         for (Funcionario funcionario : funcionarios) {
-            System.out.println("========= LISTA DE FUNCIONÁRIOS =========");
             System.out.println(funcionario);
         }
+        System.out.println("=========================================");
     }
 
-    public void atualizarFuncionario(String cpf, String telefone, String endereco, String cargo) {
+    public void atualizarFuncionario(String cpf, String telefone, String endereco, String cargo, double salario) {
         for (Funcionario funcionario: funcionarios) {
             if (funcionario.getCpf().equals(cpf)) {
                 funcionario.setTelefone(telefone);
                 funcionario.setEndereco(endereco);
                 funcionario.setCargo(cargo);
-                System.out.println("Telefone atualizado: " + funcionario.getTelefone() + " para o funcionário: " + funcionario.getCpf());
-                System.out.println("Endereço atualizado: " + funcionario.getEndereco() + " para o funcionário: " + funcionario.getCpf());
+                funcionario.setSalario(salario);
+                System.out.println("Telefone atualizado: " + funcionario.getTelefone());
+                System.out.println("Endereço atualizado: " + funcionario.getEndereco());
                 System.out.println("Cargo atualizado: " + funcionario.getCargo() + " para o cargo: " + funcionario.getCargo());
+                System.out.println("Salario atualizado: " + funcionario.getSalario() + " para " + funcionario.getSalario());
                 return;
 
             }
         }
-        System.out.println("Funcionário não encontrado");
+        System.out.println("\n>> FUNCIONÁRIO NÃO ENCONTRADO! <<\n");
     }
 
     public void deletarCliente(String cpf) {
@@ -44,6 +47,6 @@ public class FuncionarioService {
                 return;
             }
         }
-        System.out.println("Cliente nao encontrado");
+        System.out.println("\n>> FUNCIONÁRIO NÃO ENCONTRADO! <<");
     }
 }

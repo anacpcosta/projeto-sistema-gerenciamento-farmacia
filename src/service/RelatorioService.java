@@ -17,7 +17,7 @@ public class RelatorioService {
             System.out.println("Código: " + medicamento.getCodigo());
             System.out.println("Nome: " + medicamento.getNome());
             System.out.println("Quantidade: " + medicamento.getQuantidadeEstoque());
-            System.out.println("-----------------------------");
+            System.out.println("==============================");
         }
     }
 
@@ -51,10 +51,8 @@ public class RelatorioService {
 
                 System.out.println("Código: " + medicamento.getCodigo());
                 System.out.println("Nome: " + medicamento.getNome());
-                System.out.println("Validade: "
-                        + medicamento.getDataValidade());
-
-                System.out.println("-------------------------");
+                System.out.println("Validade: " + medicamento.getDataValidade());
+                System.out.println("-===========================");
             }
         }
     }

@@ -18,7 +18,7 @@ public class UsuarioService {
         );
 
         usuarios.add(
-                new Usuario("func", "123", "FUNCIONARIO")
+                new Usuario("func", "123", "FUNCIONÁRIO")
         );
     }
 

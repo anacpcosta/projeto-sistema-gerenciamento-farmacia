@@ -1,9 +1,6 @@
 package app;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 import entities.*;
 import service.*;
@@ -40,7 +37,7 @@ public class Main {
         String nivelAcessoUsuario = usuarioLogado.getNivelAcesso();
 
         if(nivelAcessoUsuario
-                .equals("ADMIN")) {
+                .equals("ADMINISTRADOR")) {
 
             System.out.println(
                     "Acesso total liberado."
@@ -76,14 +73,14 @@ public class Main {
 
         do {
 
-            System.out.println("\n===== SISTEMA DE GESTÃO =====");
+            System.out.println("\n====== SISTEMA DE GESTÃO ======");
             System.out.println("1 - Clientes"); // GERENTE
             System.out.println("2 - Funcionários"); // GERENTE
-            System.out.println("3 - Produtos"); // FUNCIONARIO
+            System.out.println("3 - Medicamentos"); // FUNCIONARIO
             System.out.println("4 - Vendas"); //FUNCIONARIO / GERENTE
             System.out.println("5 - Relatórios"); //ADMIN / GERENTE
             System.out.println("0 - Sair");
-            System.out.println("=============================");
+            System.out.println("===============================");
             System.out.print("Escolha uma opção: ");
 
             opcao = scanner.nextInt();
@@ -95,7 +92,7 @@ public class Main {
                     break;
 
                 case 2:
-                    List<String> acessoPermitido = Arrays.asList("ADMIN", "GERENTE");
+                    List<String> acessoPermitido = Arrays.asList("ADMINISTRADOR", "GERENTE");
                     if (!acessoPermitido.contains(nivelAcessoUsuario)) {
                         System.out.println("Acesso não permitido!");
                         break;
@@ -108,11 +105,11 @@ public class Main {
                     break;
 
                 case 4:
-                    menuVendas(scanner, vendasService);
+                    menuVendas(scanner, vendasService, medicamentoService);
                     break;
 
                 case 5:
-                    acessoPermitido = Arrays.asList("ADMIN", "GERENTE");
+                    acessoPermitido = Arrays.asList("ADMINISTRADOR", "GERENTE");
                     if (!acessoPermitido.contains(nivelAcessoUsuario)) {
                         System.out.println("Acesso não permitido!");
                         break;
@@ -133,6 +130,9 @@ public class Main {
         scanner.close();
     }
 
+    private static void menuVendas(Scanner scanner, VendasService vendasService, MedicamentoService medicamentoService) {
+    }
+
     private static void menuClientes(Scanner scanner,ClienteService clienteService) {
 
         int opcao;
@@ -140,12 +140,13 @@ public class Main {
         do {
             Cliente c = new Cliente();
 
-            System.out.println("\n===== MENU CLIENTES =====");
+            System.out.println("\n======== MENU CLIENTES ========");
             System.out.println("1 - Cadastrar");
             System.out.println("2 - Listar");
             System.out.println("3 - Atualizar");
             System.out.println("4 - Deletar");
             System.out.println("0 - Sair");
+            System.out.println("===============================");
             System.out.print("Escolha uma opção: ");
 
             opcao = scanner.nextInt();
@@ -173,9 +174,8 @@ public class Main {
 
                 case 2:
 
-                    System.out.println("CLIENTES--------------------------------------------------");
+                    System.out.println("CLIENTES\n");
                     clienteService.listarClientes();
-                    System.out.println("----------------------------------------------------------");
 
                     break;
 
@@ -217,19 +217,20 @@ public class Main {
         scanner.close();
     }
 
-    private static void menuFuncionarios(Scanner scanner,
-                                         FuncionarioService funcionarioService) {
+    private static void menuFuncionarios(Scanner scanner, FuncionarioService funcionarioService) {
 
         int opcao;
 
         do {
             Funcionario f = new Funcionario();
 
-            System.out.println("\n===== MENU FUNCIONÁRIOS =====");
+            System.out.println("\n====== MENU FUNCIONÁRIOS ======");
             System.out.println("1 - Cadastrar");
             System.out.println("2 - Listar");
             System.out.println("3 - Atualizar");
+            System.out.println("4 - Desligar funcionario");
             System.out.println("0 - Voltar");
+            System.out.println("===============================");
             System.out.print("Escolha uma opção: ");
 
             opcao = scanner.nextInt();
@@ -249,13 +250,47 @@ public class Main {
                     System.out.print("Endereco: ");
                     f.setEndereco(scanner.next());
 
+                    System.out.print("Cargo: ");
+                    f.setCargo(scanner.next());
+
+                    System.out.print("Salário: ");
+                    f.setSalario(scanner.nextDouble());
+
                     funcionarioService.cadastrarFuncionario(f);
 
                     break;
 
                 case 2:
                     funcionarioService.listarFuncionarios();
+
                     break;
+
+                case 3:
+
+                    System.out.print("Informe o CPF do funcionário: ");
+                    String cpf = scanner.next();
+                    System.out.print("Novo telefone: ");
+                    String telefone = scanner.next();
+                    System.out.print("Novo endereco: ");
+                    String endereco = scanner.next();
+                    System.out.print("Novo cargo: ");
+                    String cargo = scanner.next();
+                    System.out.print("Novo salário: ");
+                    double salario = scanner.nextDouble();
+
+                    funcionarioService.atualizarFuncionario(cpf, telefone, endereco,  cargo, salario);
+
+                    break;
+
+                case 4:
+
+                    System.out.print("Informe o CPF para o desligamento no sistema: ");
+                    cpf = scanner.next();
+
+                    break;
+
+
+
             }
 
         } while (opcao != 0);
@@ -271,12 +306,13 @@ public class Main {
         do {
             Medicamento m = new Medicamento();
 
-            System.out.println("\n===== MENU MEDICAMENTOS =====");
+            System.out.println("\n====== MENU MEDICAMENTOS ======");
             System.out.println("1 - Cadastrar");
             System.out.println("2 - Listar");
             System.out.println("3 - Atualizar");
             System.out.println("4 - Deletar");
             System.out.println("0 - Voltar");
+            System.out.println("===============================");
             System.out.println("Escolha uma opção: ");
 
             opcao = scanner.nextInt();
@@ -285,10 +321,26 @@ public class Main {
 
                 case 1:
                     medicamentoService.cadastrarMedicamento(m);
+                    System.out.print("Codigo: ");
+                    m.setCodigo(scanner.next());
+
+                    System.out.print("Nome: ");
+                    m.setNome(scanner.next());
+
+                    System.out.print("Quantidade em estoque: ");
+                    m.setQuantidadeEstoque(scanner.nextInt());
+
+                    System.out.print("Endereco: ");
+                    m.setDataValidade(scanner.next());
+
+                    medicamentoService.cadastrarMedicamento(m);
                     break;
 
                 case 2:
+
+                    System.out.println("MEDICAMENTOS\n");
                     medicamentoService.listarMedicamento();
+
                     break;
 
                 case 3:
@@ -307,16 +359,18 @@ public class Main {
         } while (opcao != 0);
     }
 
-    private static void menuVendas(Scanner scanner, VendasService vendaService) {
+    private static void menuVendas(Scanner scanner, VendasService vendaService, MedicamentoService medicamentoService, ClienteService clienteService) {
 
         int opcao;
 
         do {
+            Venda venda = new Venda();
 
-            System.out.println("\n===== MENU VENDAS =====");
+            System.out.println("\n========= MENU VENDAS =========");
             System.out.println("1 - Realizar Venda");
             System.out.println("2 - Listar Vendas");
             System.out.println("0 - Voltar");
+            System.out.println("===============================");
             System.out.println("Escolha uma opção: ");
 
             opcao = scanner.nextInt();
@@ -324,7 +378,31 @@ public class Main {
             switch (opcao) {
 
                 case 1:
-                    vendaService.realizarVenda();
+                    System.out.print("CPF do Cliente: ");
+                    String cpfCliente = scanner.next();
+
+                    System.out.print("Código do medicamento: ");
+                    String codigo = scanner.next();
+
+                    System.out.print("Quantidade: ");
+                    int quantidade = scanner.nextInt();
+
+                    boolean vendaRealizada =
+                            medicamentoService.realizarVenda(
+                                    codigo,
+                                    quantidade
+                            );
+
+                    if (vendaRealizada) {
+                        Medicamento medicamento = medicamentoService.buscarPorCodigo(codigo);
+                        System.out.println("Venda concluída.");
+                        venda.setValorTotal(medicamento.getPreco() * quantidade);
+                        venda.setItens(Arrays.asList(medicamento));
+                        venda.setCliente(clienteService.buscaPorCpf(cpfCliente));
+                        venda.setCodigo(UUID.randomUUID().toString());
+                        vendaService.realizarVenda(venda);
+                    }
+
                     break;
 
                 case 2:
@@ -344,10 +422,12 @@ public class Main {
 
         do {
 
-            System.out.println("\n===== CONTROLE DE FALTAS =====");
+            System.out.println("\n====== CONTROLE DE FALTAS =====");
             System.out.println("1 - Registrar Falta");
             System.out.println("2 - Listar Faltas");
             System.out.println("0 - Voltar");
+            System.out.println("===============================");
+            System.out.println("Escolha uma opcao: ");
 
             opcao = sc.nextInt();
             sc.nextLine();
@@ -396,12 +476,13 @@ public class Main {
 
         do {
 
-            System.out.println("\n===== RELATÓRIOS =====");
+            System.out.println("\n========= RELATÓRIOS ==========");
             System.out.println("1 - Estoque");
             System.out.println("2 - Vendas");
             System.out.println("3 - Produtos Vencidos");
             System.out.println("4 - Lucro Mensal");
             System.out.println("0 - Voltar");
+            System.out.println("===============================");
 
             opcao = sc.nextInt();
 
@@ -421,6 +502,43 @@ public class Main {
 
                 case 4:
                     relatorioService.relatorioLucroMensal(vendas);
+                    break;
+            }
+
+        } while (opcao != 0);
+    }
+
+    private static void menuEstoque(
+            Scanner sc,
+            MedicamentoService medicamentoService) {
+
+        int opcao;
+
+        do {
+
+            System.out.println("\n===== CONTROLE DE ESTOQUE =====");
+            System.out.println("1 - Consultar Estoque");
+            System.out.println("2 - Verificar Estoque Baixo");
+            System.out.println("0 - Voltar");
+            System.out.println("===============================");
+
+            opcao = sc.nextInt();
+
+            switch (opcao) {
+
+                case 1:
+
+                    System.out.print("Código: ");
+                    String codigo = sc.next();
+
+                    medicamentoService.consultarEstoque(codigo);
+
+                    break;
+
+                case 2:
+
+                    medicamentoService.verificarEstoqueBaixo();
+
                     break;
             }
 

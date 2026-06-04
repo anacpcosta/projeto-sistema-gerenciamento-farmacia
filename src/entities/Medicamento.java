@@ -18,7 +18,6 @@ public class Medicamento {
         public String getCodigo() {
                 return codigo;
         }
-
         public void setCodigo(String codigo) {
                 this.codigo = codigo;
         }
@@ -26,7 +25,6 @@ public class Medicamento {
         public String getNome() {
                 return nome;
         }
-
         public void setNome(String nome) {
                 this.nome = nome;
         }
@@ -34,7 +32,6 @@ public class Medicamento {
         public double getPreco() {
                 return preco;
         }
-
         public void setPreco(double preco) {
                 this.preco = preco;
         }
@@ -42,7 +39,6 @@ public class Medicamento {
         public int getQuantidadeEstoque() {
                 return quantidadeEstoque;
         }
-
         public void setQuantidadeEstoque(int quantidadeEstoque) {
                 this.quantidadeEstoque = quantidadeEstoque;
         }
@@ -50,7 +46,6 @@ public class Medicamento {
         public String getDataValidade() {
                 return dataValidade;
         }
-
         public void setDataValidade(String dataValidade) {
                 this.dataValidade = dataValidade;
         }

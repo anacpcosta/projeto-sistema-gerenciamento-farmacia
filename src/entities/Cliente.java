@@ -12,11 +12,11 @@ public class Cliente extends Pessoa{
 
     @Override
     public String toString() {
-        return "CLIENTE ----------------------------------------------------------------------------" +
-                "nome: " + nome + '\'' +
-                ", cpf: " + cpf + '\'' +
-                ", endereco: " + endereco + '\'' +
-                ", telefone: " + telefone + '\'';
+        return "CLIENTE\n" +
+                "- Nome: " + nome + "\n" +
+                "- CPF: " + cpf + "\n" +
+                "- Endereco: " + endereco + "\n" +
+                "- Telefone: " + telefone + "\n";
     }
 }
 

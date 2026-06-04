@@ -63,7 +63,7 @@ public class Funcionario extends Pessoa{
 
     @Override
     public String toString() {
-        return "FUNCIONÁRIO ------------------------------\n" +
+        return "FUNCIONÁRIO ------------------------\n" +
                 "- Nome: " + nome + "\n" +
                 "- CPF: " + cpf + "\n" +
                 "- Telefone: " + telefone + "\n" +
