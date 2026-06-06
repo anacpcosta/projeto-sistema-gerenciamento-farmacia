@@ -10,16 +10,13 @@ public class UsuarioService {
     public UsuarioService() {
 
         usuarios.add(
-                new Usuario("admin", "123", "ADMINISTRADOR")
-        );
+                new Usuario("admin", "123", "ADMINISTRADOR"));
 
         usuarios.add(
-                new Usuario("gerente", "123", "GERENTE")
-        );
+                new Usuario("gerente", "123", "GERENTE"));
 
         usuarios.add(
-                new Usuario("func", "123", "FUNCIONÁRIO")
-        );
+                new Usuario("func", "123", "FUNCIONÁRIO"));
     }
 
     public Usuario autenticar(String login, String senha) {

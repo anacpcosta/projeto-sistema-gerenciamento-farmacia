@@ -19,7 +19,7 @@ public class Funcionario extends Pessoa{
     public Funcionario() {}
 
     public String getCargo() {
-        return "Cargo: "+ cargo;
+        return cargo;
     }
 
     public void setCargo(String cargo) {

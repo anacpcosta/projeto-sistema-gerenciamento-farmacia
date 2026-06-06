@@ -2,9 +2,68 @@ package service;
 
 import entities.Funcionario;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class FuncionarioService {
-    private ArrayList<Funcionario> funcionarios = new ArrayList<>();
+    ArrayList<Funcionario> funcionarios = new ArrayList<>(
+            Arrays.asList(
+                    new Funcionario(
+                            "Pedro Lima",
+                            "555",
+                            "(83) 99999-5555",
+                            "Rua Principal, 500",
+                            "Administrador",
+                            6000.00,
+                            "admin",
+                            "123",
+                            "ADMIN"
+                    ),
+                    new Funcionario(
+                            "João Silva",
+                            "111",
+                            "(83) 99999-1111",
+                            "Rua das Flores, 100",
+                            "Gerente",
+                            4500.00,
+                            "gerente",
+                            "123",
+                            "GERENTE"
+                    ),
+                    new Funcionario(
+                            "Maria Oliveira",
+                            "222",
+                            "(83) 99999-2222",
+                            "Av. Central, 200",
+                            "Atendente",
+                            1800.00,
+                            "func",
+                            "123",
+                            "FUNCIONARIO"
+                    ),
+                    new Funcionario(
+                            "Carlos Santos",
+                            "333",
+                            "(83) 99999-3333",
+                            "Rua do Comércio, 300",
+                            "Farmacêutico",
+                            3500.00,
+                            "carlos",
+                            "123",
+                            "FUNCIONARIO"
+                    ),
+                    new Funcionario(
+                            "Ana Costa",
+                            "444",
+                            "(83) 99999-4444",
+                            "Rua da Paz, 400",
+                            "Caixa",
+                            1700.00,
+                            "ana",
+                            "123",
+                            "FUNCIONARIO"
+                    )
+            )
+    );
 
     public void cadastrarFuncionario(Funcionario funcionario) {
         funcionarios.add(funcionario);
@@ -48,5 +107,17 @@ public class FuncionarioService {
             }
         }
         System.out.println("\n>> FUNCIONÁRIO NÃO ENCONTRADO! <<");
+    }
+
+    public Funcionario buscaPorCpf(String cpf) {
+        for (Funcionario funcionario : funcionarios) {
+            if (funcionario.getCpf().equals(cpf)) {
+                funcionario.remove(funcionario);
+                System.out.println("Funcionário encontrado: " + funcionario.getCpf());
+                return funcionario;
+            }
+        }
+        System.out.println("\n>> FUNCIONÁRIO NÃO ENCONTRADO! <<");
+        return null;
     }
 }

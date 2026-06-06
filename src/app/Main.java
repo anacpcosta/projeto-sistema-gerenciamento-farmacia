@@ -15,6 +15,7 @@ public class Main {
         FuncionarioService funcionarioService = new FuncionarioService();
         MedicamentoService medicamentoService = new MedicamentoService();
         VendasService vendasService = new VendasService();
+        FolhaPagamentoService folhaPagamentoService = new FolhaPagamentoService();
 
         UsuarioService usuarioService =
                 new UsuarioService();
@@ -56,7 +57,7 @@ public class Main {
                 .equals("FUNCIONARIO")) {
 
             System.out.println(
-                    "Acesso limitado."
+                    "Acesso funcionário."
             );
         }
 
@@ -97,7 +98,7 @@ public class Main {
                         System.out.println("Acesso não permitido!");
                         break;
                     }
-                    menuFuncionarios(scanner, funcionarioService);
+                    menuFuncionarios(scanner, funcionarioService, folhaPagamentoService);
                     break;
 
                 case 3:
@@ -217,7 +218,7 @@ public class Main {
         scanner.close();
     }
 
-    private static void menuFuncionarios(Scanner scanner, FuncionarioService funcionarioService) {
+    private static void menuFuncionarios(Scanner scanner, FuncionarioService funcionarioService, FolhaPagamentoService folhaPagamentoService) {
 
         int opcao;
 
@@ -229,6 +230,7 @@ public class Main {
             System.out.println("2 - Listar");
             System.out.println("3 - Atualizar");
             System.out.println("4 - Desligar funcionario");
+            System.out.println("5 - Folha de pagamento");
             System.out.println("0 - Voltar");
             System.out.println("===============================");
             System.out.print("Escolha uma opção: ");
@@ -289,7 +291,11 @@ public class Main {
 
                     break;
 
-
+                case 5:
+                    System.out.print("Informe o CPF para gerar folha de pagamento: ");
+                    cpf = scanner.next();
+                    folhaPagamentoService.gerarFolha(funcionarioService.buscaPorCpf(cpf));
+                    break;
 
             }
 
@@ -387,15 +393,11 @@ public class Main {
                     System.out.print("Quantidade: ");
                     int quantidade = scanner.nextInt();
 
-                    boolean vendaRealizada =
-                            medicamentoService.realizarVenda(
-                                    codigo,
-                                    quantidade
-                            );
+                    boolean vendaRealizada = medicamentoService.realizarVenda(codigo, quantidade);
 
                     if (vendaRealizada) {
                         Medicamento medicamento = medicamentoService.buscarPorCodigo(codigo);
-                        System.out.println("Venda concluída.");
+                        System.out.println("VENDA CONCLUÍDA!\n");
                         venda.setValorTotal(medicamento.getPreco() * quantidade);
                         venda.setItens(Arrays.asList(medicamento));
                         venda.setCliente(clienteService.buscaPorCpf(cpfCliente));
@@ -413,50 +415,15 @@ public class Main {
         } while (opcao != 0);
     }
 
-    private static void menuFaltas(
-            Scanner sc,
-            FaltaService faltaService,
-            Funcionario funcionario) {
+    private static void menuVendas(Scanner sc, MedicamentoService medicamentoService) {
 
-        int opcao;
-
-        do {
-
-            System.out.println("\n====== CONTROLE DE FALTAS =====");
-            System.out.println("1 - Registrar Falta");
-            System.out.println("2 - Listar Faltas");
-            System.out.println("0 - Voltar");
-            System.out.println("===============================");
-            System.out.println("Escolha uma opcao: ");
-
-            opcao = sc.nextInt();
-            sc.nextLine();
-
-            switch (opcao) {
-
-                case 1:
-
-                    System.out.print("Motivo: ");
-                    String motivo = sc.nextLine();
-
-                    Falta falta = new Falta(
-                            funcionario,
-                            java.time.LocalDate.now(),
-                            motivo
-                    );
-
-                    faltaService.registrarFalta(falta);
-
-                    break;
-
-                case 2:
-
-                    faltaService.listarFaltas();
-
-                    break;
-            }
-
-        } while (opcao != 0);
+        System.out.println("\n===== REALIZAR VENDA =====");
+        System.out.print("Código do medicamento: ");
+        String codigo = sc.nextLine();
+        System.out.print("Quantidade: ");
+        int quantidade = sc.nextInt();
+        sc.nextLine();
+        medicamentoService.realizarVenda(codigo, quantidade);
     }
 
     public static boolean temPermissao(
@@ -544,4 +511,23 @@ public class Main {
 
         } while (opcao != 0);
     }
+
+    private static void menuFolhaPagamento(Scanner sc, FuncionarioService funcionarioService, FolhaPagamentoService folhaService) {
+
+        System.out.print("Informe o CPF do funcionário: ");
+
+        String cpf = sc.next();
+
+        Funcionario funcionario = funcionarioService.buscaPorCpf(cpf);
+
+        if (funcionario == null) {
+
+            System.out.println("Funcionário não encontrado.");
+
+            return;
+        }
+
+        folhaService.gerarFolha(funcionario);
+    }
+
 }

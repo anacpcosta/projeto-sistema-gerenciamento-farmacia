@@ -52,10 +52,10 @@ public class Venda {
 
     @Override
     public String toString() {
-        return "VENDA REALIZADA:" + "\n" +
-                "Codigo=" + codigo + "\n" +
-                "Cliente=" + cliente + "\n" +
-                "Itens=" + itens + "\n" +
-                "ValorcTotal=" + valorTotal;
+        return "VENDA REALIZADA:\n" +
+                "- Codigo: " + codigo + "\n" +
+                "- Cliente: " + cliente + "\n" +
+                "- Itens: " + itens + "\n" +
+                "- Valor Total: " + valorTotal;
     }
 }

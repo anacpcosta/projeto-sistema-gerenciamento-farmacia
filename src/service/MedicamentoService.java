@@ -2,10 +2,55 @@ package service;
 
 import entities.Medicamento;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Objects;
 
 public class MedicamentoService {
-    private ArrayList<Medicamento> medicamentos = new ArrayList<>();
+    ArrayList<Medicamento> medicamentos = new ArrayList<>(
+            Arrays.asList(
+
+                    new Medicamento(
+                            "MED001",
+                            "Paracetamol 750mg",
+                            12.50,
+                            50,
+                            "15/12/2026"
+                    ),
+
+                    new Medicamento(
+                            "MED002",
+                            "Dipirona 500mg",
+                            8.90,
+                            30,
+                            "20/10/2026"
+                    ),
+
+                    new Medicamento(
+                            "MED003",
+                            "Amoxicilina 500mg",
+                            25.00,
+                            15,
+                            "05/08/2026"
+                    ),
+
+                    new Medicamento(
+                            "MED004",
+                            "Ibuprofeno 600mg",
+                            18.75,
+                            5,
+                            "30/09/2026"
+                    ),
+
+                    new Medicamento(
+                            "MED005",
+                            "Omeprazol 20mg",
+                            22.40,
+                            2,
+                            "10/07/2026"
+                    )
+
+            )
+    );
 
     public void cadastrarMedicamento(Medicamento medicamento) {
         medicamentos.add(medicamento);
@@ -15,10 +60,10 @@ public class MedicamentoService {
     }
 
     public void listarMedicamento() {
+        System.out.println("===== LISTA DE MEDICAMENTOS =====");
         for (Medicamento medicamento : medicamentos) {
-            System.out.println("===== LISTA DE MEDICAMENTOS =====");
             System.out.println(medicamento);
-            System.out.println("==================================");
+        System.out.println("==================================");
     }
 }
 

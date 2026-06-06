@@ -2,7 +2,7 @@ package entities;
 
 public class ItemVenda {
 
-    private Medicamento produto;
+    private Medicamento medicamento;
     private int quantidade;
     private double subtotal;
 }
